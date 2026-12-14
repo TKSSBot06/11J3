@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annual Report & Review of 11J3 — JRS Varuna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f2419;
+      --bg-card: #fffdf7;
+      --bg-soft: #f3ede0;
+      --forest: #133b27;
+      --emerald: #10b981;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
+      --coral: #e11d48;
+      --coral-soft: #ffe4e6;
+      --purple: #7c3aed;
+      --text-dark: #18221d;
+      --text-muted: #526058;
+      --border: #e2d8c3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #183c29 0%, #0b1b12 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* Top Nav Bar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 36, 25, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-pill:hover {
+      background: rgba(245, 158, 11, 0.2);
+    }
+    .nav-pill.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      border-color: #fde68a;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.4);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
+
+    /* Animated / Vibrating Emojis */
+    @keyframes vibeWiggle {
+      0%, 100% { transform: rotate(-8deg) scale(1); }
+      25% { transform: rotate(8deg) scale(1.12); }
+      50% { transform: rotate(-6deg) scale(1.05); }
+      75% { transform: rotate(6deg) scale(1.14); }
+    }
+    @keyframes bouncePulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.15); }
+    }
+
+    .emote-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .emote {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      border-radius: 14px;
+      padding: 6px 11px;
+      animation: vibeWiggle 1.4s infinite ease-in-out;
+      user-select: none;
+    }
+    .emote:nth-child(even) {
+      animation: bouncePulse 1.6s infinite ease-in-out;
+    }
+    .emote-badge-12 {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fde047;
+      letter-spacing: 0.5px;
+    }
+    /* Cards & Hero */
+    .hero-banner {
+      background: linear-gradient(135deg, #14532d 0%, #064e3b 50%, #78350f 100%);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #18181b;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero-banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.55rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #fef9c3;
+    }
+    .hero-banner p {
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    /* Directory Grid on Page 1 */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .mini-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mini-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+    .mini-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .mini-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #e7e5e4;
+      flex-shrink: 0;
+    }
+    .mini-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--forest);
+    }
+    .tagline-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .mini-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .mini-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    /* Profile Page Card */
+    .dossier-card {
+      background: var(--bg-card);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+    }
+    .dossier-header {
+      background: linear-gradient(135deg, #133b27, #1e5638);
+      color: #fff;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .profile-photo-box {
+      width: 115px;
+      height: 115px;
+      border-radius: 18px;
+      border: 3px solid var(--gold);
+      overflow: hidden;
+      background: #264e38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .profile-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-fallback {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #fde68a;
+      padding: 6px;
+      font-weight: 600;
+    }
+    .dossier-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: #fef9c3;
+      margin-bottom: 6px;
+    }
+    .dossier-tagline {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+    .dossier-body {
+      padding: 22px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--emerald);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .about-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--emerald);
+      padding: 15px 16px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .crimes-label {
+      color: var(--coral);
+    }
+    .crimes-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .crimes-list li {
+      background: var(--coral-soft);
+      border: 1px solid #fecdd3;
+      border-left: 4px solid var(--coral);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #4c0519;
+      font-weight: 500;
+    }
+
+    /* 10-Star Rating Widget */
+    .rating-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .rating-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #78350f;
+      margin-bottom: 8px;
+    }
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 1.65rem;
+      cursor: pointer;
+      color: #d6d3d1;
+      transition: transform 0.15s ease, color 0.15s ease;
+      line-height: 1;
+    }
+    .star-btn.filled {
+      color: #f59e0b;
+      text-shadow: 0 2px 6px rgba(245, 158, 11, 0.45);
+    }
+    .star-btn:hover {
+      transform: scale(1.22);
+    }
+    .rating-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    /* Bottom Page Navigation */
+    .page-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .ctrl-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: var(--forest);
+      color: #fef9c3;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ctrl-btn:hover {
+      background: var(--gold);
+      color: #18181b;
+    }
+
+    /* Special Mentions & Tullu Analysis Wing */
+    .mentions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .mention-pill {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1.5px solid #10b981;
+      color: #064e3b;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .tullu-agency-box {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #fff;
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-top: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .tullu-agency-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #fde047;
+      margin-bottom: 6px;
+    }
+    .tullu-agency-box p {
+      font-size: 0.95rem;
+      color: #e0e7ff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav" id="topNav"></nav>
+  <main class="container" id="app"></main>
+  <script>
+    const members = [
+      {
+        id: "shaurya",
+        name: "Shaurya Gupta",
+        tagline: "Meme Paglu",
+        img: "shaurya.jpg",
+        emoji: "😂",
+        about: "Shaurya Gupta is a very different type of animal. He is the meme maker and creates different types of funny memes. He takes the stand for J3 every time and takes every risk of AK directly on his body.",
+        crimes: [
+          "Steal stuff from Granth.",
+          "Make atom size copy.",
+          "Make molecule size notes.",
+          "Make very funny memes."
+        ]
+      },
+      {
+        id: "pranjal",
+        name: "Pranjal Jaiswal",
+        tagline: "Ionic Paglu",
+        img: "pranjal.jpg",
+        emoji: "🧭",
+        about: "Pranjal Jaiswal is a very unique type of animal. He loves to roam around the school. He has his many fan following in the school and his favourite chapter is COM.",
+        crimes: [
+          "Butters Kailash Sir to kidnap him.",
+          "Roam around school, influence people and send to Pakistan (is a terrorist).",
+          "Always do Ionic Equilibrium and Coordinate Geometry to challenge KJ and AK."
+        ]
+      },
+      {
+        id: "aditya_mishra",
+        name: "Aditya Mishra",
+        tagline: "Pen Paglu",
+        img: "aditya_mishra.jpg",
+        emoji: "🖊️",
+        about: "Aditya Mishra tries to be innocent in front of Khediya Sir. He studies the topic beforehand only so that he can dominate teachers.",
+        crimes: [
+          "Shows his parents faulty results.",
+          "Bring tasty food to poison everyone.",
+          "Don't make notes to irritate Bhediya.",
+          "Steal pen.",
+          "Read NCERT for Board Competition."
+        ]
+      },
+      {
+        id: "aditya_upadhyay",
+        name: "Aditya Upadhyay",
+        tagline: "Phone Paglu",
+        img: "aditya_upadhyay.jpg",
+        emoji: "🛵",
+        about: "Aditya Upadhyay is a scooty delivery person. He is fond of NCERT and Phone. He is B35 verified person and is dominated by Akhilesh Sir.",
+        crimes: [
+          "Kidnap everyone in name of delivery to home.",
+          "Use phone to bully KJ.",
+          "Do tukka baji."
+        ]
+      },
+      {
+        id: "granth",
+        name: "Granth Tiwari",
+        tagline: "Masoom Gumrah",
+        img: "granth.jpg",
+        emoji: "😇",
+        about: "Granth Tiwari tries to act innocent in front of every teacher and create a fake image. He is very fond of dominating and has large fan following in 11th A. Actually innocent in front of every teacher.",
+        crimes: [
+          "Steal everyone's things and phone also sometimes.",
+          "Steal pen of Pranjal.",
+          "Bully KJ, fight with KJ and give him KO.",
+          "Throw paper balls and kill people."
+        ]
+      },
+      {
+        id: "suryansh",
+        name: "Suryansh Bakshi",
+        tagline: "Bilauta Paglu",
+        img: "suryansh.jpg",
+        emoji: "🐱",
+        about: "Suryansh Bakshi enjoys silence. He is fond of his seat and never leaves that. His father is a lawyer, so he takes unwanted advantage.",
+        crimes: [
+          "Plans serious kills in silence.",
+          "Releases his bilota tiger to kill people.",
+          "Released his bilota behind KJ so that he can make him run.",
+          "Kidnaps people with his car."
+        ]
+      },
+      {
+        id: "akshay",
+        name: "Akshay Pratap",
+        tagline: "Tullu Paglu",
+        img: "akshay.jpg",
+        emoji: "🕵️",
+        about: "Akshay Pratap is a very unique type of people which are present like one in million or billion. He likes to roam around the school and has discovered every nook and corner of the school. He also go to illegal places, wear the wrong coat and dodge the school staff. Also, the school is very scared of him because of his father.",
+        crimes: [
+          "Smuggles illegal items and violates the school's rule.",
+          "Secret agent of Sunbeam Lahartara — leaks secret information of Sunbeam Varuna and sends information to Dushman Mulk with viral tag 1212.",
+          "Roams around Varuna to give territorial attack information to Lahartara and supports terrorist attack.",
+          "Rapidly finishes the pen so that ink can finish out of the world.",
+          "Makes scary drawings and do horrible questions on class eighth board.",
+          "Do bhak bhak bhak and has a YouTube channel to do illegal work."
+        ]
+      },
+      {
+        id: "tanmay",
+        name: "Tanmay Kakkar",
+        tagline: "Spring Roll Paglu",
+        img: "tanmay.jpg",
+        emoji: "🌯",
+        about: "Tanmay Kakkar is also a very unique person and a very good person. He does no crime. He only makes everyone's sticker and is writing this website.",
+        crimes: [
+          "Sometimes write fake letters in the name of AP.",
+          "Solves Irodov in other classes and elementary in our classes.",
+          "Sometimes bunks Khediya class and KJ class.",
+          "Eats a spring roll.",
+          "Sometimes helps PJ in his crime (but he's a very good person and has not much crime)."
+        ]
+      }
+    ];
+
+    const specialMentions = [
+      "Subrata Dubey",
+      "Gaurav Sir",
+      "Akhilesh Sir",
+      "Siddharth Sir",
+      "Khediya Sir",
+      "Neeraj Sir",
+      "Kailash Sir",
+      "Bimal Bakri",
+      "Deepak Kalal",
+      "J2 J1 Typist"
+    ];
+
+    // Total pages: 0 = Home, 1..8 = Members, 9 = Special Mentions
+    let currentPage = 0;
+    const ratings = JSON.parse(localStorage.getItem("j3_ratings_v2") || "{}");
+
+    function setRating(key, score) {
+      ratings[key] = score;
+      localStorage.setItem("j3_ratings_v2", JSON.stringify(ratings));
+      renderPage();
+    }
+
+    function renderStarWidget(key, labelText) {
+      const current = ratings[key] || 0;
+      let starsHtml = "";
+      for (let i = 1; i <= 10; i++) {
+        starsHtml += `<button class="star-btn ${i <= current ? "filled" : ""}" onclick="setRating('${key}', ${i})" title="Rate ${i}/10">★</button>`;
+      }
+      return `
+        <div class="rating-box">
+          <div class="rating-title">${labelText}</div>
+          <div class="stars-row">${starsHtml}</div>
+          <div class="rating-status">${current > 0 ? `Your Rating: ${current} / 10 Stars` : "Tap a star to rate out of 10"}</div>
+        </div>
+      `;
+    }
+    function getEmoteStripHtml() {
+      return `
+        <div class="emote-strip" aria-hidden="true">
+          <span class="emote">😂</span>
+          <span class="emote">💪</span>
+          <span class="emote">🙌</span>
+          <span class="emote">😊</span>
+          <span class="emote">🌯</span>
+          <span class="emote">🎂</span>
+          <span class="emote">🖊️</span>
+          <span class="emote emote-badge-12">1️⃣2️⃣</span>
+          <span class="emote">🐱</span>
+          <span class="emote">🛵</span>
+        </div>
+      `;
+    }
+
+    function goToPage(idx) {
+      currentPage = idx;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderNav();
+      renderPage();
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("topNav");
+      let html = `<button class="nav-pill ${currentPage === 0 ? "active" : ""}" onclick="goToPage(0)">🏠 Welcome</button>`;
+      members.forEach((m, i) => {
+        const pageIdx = i + 1;
+        html += `<button class="nav-pill ${currentPage === pageIdx ? "active" : ""}" onclick="goToPage(${pageIdx})">${m.emoji} ${m.name.split(" ")[0]}</button>`;
+      });
+      html += `<button class="nav-pill ${currentPage === 9 ? "active" : ""}" onclick="goToPage(9)">🏆 Special Mention</button>`;
+      nav.innerHTML = html;
+    }
+
+    function renderPage() {
+      const app = document.getElementById("app");
+
+      // PAGE 0: WELCOME & OVERVIEW
+      if (currentPage === 0) {
+        const cardsHtml = members.map((m, i) => {
+          const score = ratings[m.id] ? `⭐ ${ratings[m.id]}/10` : "⭐ Not rated";
+          return `
+            <div class="mini-card" onclick="goToPage(${i + 1})">
+              <div>
+                <div class="mini-top">
+                  <img class="mini-avatar" src="${m.img}" alt="${m.name}" onerror="this.style.display='none'">
+                  <div>
+                    <h3>${m.name}</h3>
+                    <span class="tagline-pill">${m.tagline}</span>
+                  </div>
+                </div>
+                <p class="mini-desc">${m.about}</p>
+              </div>
+              <div class="mini-footer">
+                <span>Open Full File →</span>
+                <span>${score}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        app.innerHTML = `
+          <section class="hero-banner">
+            <span class="hero-tag">Official Wildlife & Crime Dossier</span>
+            <h1>Welcome to the Annual Report and Review of 11J3 JRS Varuna</h1>
+            <p>A complete field guide to every rare species found inside Class 11J3, their daily habits, and their classified criminal records.</p>
+            ${getEmoteStripHtml()}
+          </section>
+
+          <div class="overview-grid">${cardsHtml}</div>
+
+          ${renderStarWidget("page_home", "Rate the 11J3 Annual Report Cover Page (Out of 10)")}
+
+          <div class="page-controls">
+            <button class="ctrl-btn" onclick="goToPage(1)">Start Reading: ${members[0].name} →</button>
+          </div>
+        `;
+        return;
+      }
+
+      // PAGES 1..8: INDIVIDUAL MEMBER DOSSIERS
+      if (currentPage >= 1 && currentPage <= members.length) {
+        const idx = currentPage - 1;
+        const m = members[idx];
+        const prevLabel = idx === 0 ? "← Welcome" : `← ${members[idx - 1].name.split(" ")[0]}`;
+        const nextLabel = idx === members.length - 1 ? "Special Mention →" : `${members[idx + 1].name.split(" ")[0]} →`;
+
+        const crimesHtml = m.crimes.map(c => `<li>🚨 ${c}</li>`).join("");
+
+        app.innerHTML = `
+          <article class="dossier-card">
+            <div class="dossier-header">
+              <div class="profile-photo-box">
+                <img src="${m.img}" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="photo-fallback" style="display:none;">📷 Upload<br><code>${m.img}</code></div>
+              </div>
+              <div class="dossier-title">
+                <div style="font-size:0.78rem; color:#fde68a; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:4px;">
+                  Specimen #0${idx + 1} • 11J3 JRS Varuna
+                </div>
+                <h2>${m.name}</h2>
+                <span class="dossier-tagline">${m.emoji} ${m.tagline}</span>
+              </div>
+            </div>
+
+            <div class="dossier-body">
+              <div class="section-label">🌿 About This Animal</div>
+              <div class="about-box">${m.about}</div>
+
+              <div class="section-label crimes-label">⚠️ Recorded Crimes & Habits</div>
+              <ul class="crimes-list">${crimesHtml}</ul>
+
+              ${renderStarWidget(m.id, `Rate ${m.name} (${m.tagline}) Out of 10`)}
+            </div>
+          </article>
+
+          <div class="page-controls">
+            <button class="ctrl-btn" onclick="goToPage(${currentPage - 1})">${prevLabel}</button>
+            <button class="ctrl-btn" onclick="goToPage(${currentPage + 1})">${nextLabel}</button>
+          </div>
+        `;
+        return;
+      }
+
+      // PAGE 9: SPECIAL MENTIONS & TULLU ANALYSIS WING
+      const mentionsHtml = specialMentions.map(name => `<div class="mention-pill">🎖️ ${name}</div>`).join("");
+      const scoreboardHtml = members.map(m => {
+        const val = ratings[m.id] ? `${ratings[m.id]} / 10 ⭐` : "Unrated";
+        return `<div style="display:flex; justify-content:space-between; padding:8px 12px; border-bottom:1px solid #e2d8c3; font-size:0.9rem;">
+          <span><strong>${m.name}</strong> <small style="color:#92400e;">(${m.tagline})</small></span>
+          <span style="font-weight:800; color:#133b27;">${val}</span>
+        </div>`;
+      }).join("");
+
+      app.innerHTML = `
+        <article class="dossier-card">
+          <div class="dossier-header" style="justify-content:center; text-align:center;">
+            <div class="dossier-title">
+              <h2>🏆 Special Mentions</h2>
+              <span class="dossier-tagline">Legends & Icons of JRS Varuna</span>
+              ${getEmoteStripHtml()}
+            </div>
+          </div>
+
+          <div class="dossier-body">
+            <div class="section-label">🌟 Honored Mentions</div>
+            <div class="mentions-grid">${mentionsHtml}</div>
+
+            <div class="section-label">📊 Live 11J3 Star Scoreboard</div>
+            <div style="background:#fffdf7; border:1.5px solid #e2d8c3; border-radius:12px; margin-bottom:20px; overflow:hidden;">
+              ${scoreboardHtml}
+            </div>
+
+            <div class="tullu-agency-box">
+              <h3>🕵️‍♂️ Official Investigation Notice</h3>
+              <p>These all crimes will be investigated by <strong>Tullu Analysis Wing (J3 ka RAW)</strong></p>
+            </div>
+
+            <div style="margin-top:18px;">
+              ${renderStarWidget("page_special", "Rate Special Mentions & Tullu Analysis Wing (Out of 10)")}
+            </div>
+          </div>
+        </article>
+
+        <div class="page-controls">
+          <button class="ctrl-btn" onclick="goToPage(8)">← ${members[7].name.split(" ")[0]}</button>
+          <button class="ctrl-btn" onclick="goToPage(0)">🏠 Back to Welcome</button>
+        </div>
+      `;
+    }
+
+    renderNav();
+    renderPage();
+  </script>
+</body>
+</html>
